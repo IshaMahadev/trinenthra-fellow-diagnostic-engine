@@ -1,0 +1,130 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.header {
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(15, 17, 21, 0.8);
+  backdrop-filter: blur(12px);
+  padding: 1rem 2rem;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-eye {
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.logo-title {
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+}
+
+.logo-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ollama-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-color);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.ollama-status.connected .status-dot { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.ollama-status.disconnected .status-dot { background: var(--red); box-shadow: 0 0 8px var(--red); }
+.ollama-status.checking .status-dot { background: var(--amber); }
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.left-panel, .right-panel {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.left-panel {
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.error-card, .loading-card, .empty-state {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 2rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.empty-state {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  background: transparent;
+  border: 2px dashed var(--border-color);
+  opacity: 0.6;
+}
+
+.empty-icon { font-size: 3rem; color: var(--text-muted); margin-bottom: 1rem; }
+.empty-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+
+.error-icon { color: var(--red); font-size: 1.5rem; }
+.error-title { color: var(--red); font-weight: 600; margin-bottom: 0.25rem; }
+.error-msg { font-family: monospace; font-size: 0.85rem; color: var(--text-muted); }
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-title { font-weight: 600; margin-bottom: 0.25rem; }
+.loading-sub { font-size: 0.85rem; color: var(--text-muted); }
